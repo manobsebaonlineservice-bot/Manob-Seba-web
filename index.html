@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANOB SEBA ONLINE SERVICE</title>
+<style>
+  :root{--bg:#f8fafc;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;--teal-grad:linear-gradient(135deg,#0ea5e9,#0d9488)}
+  body.dark{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--border:#334155}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+  body{background:var(--bg);color:var(--text);padding-bottom:85px;transition:.2s}
+  .top-banner{background:#fff1f2;color:#be123c;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;border-bottom:1px solid #ffe4e6}
+  .top-banner a{background:#10b981;color:#fff;padding:6px 12px;border-radius:20px;text-decoration:none;font-weight:700;white-space:nowrap;margin-left:8px}
+  header{background:var(--card);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:#0284c7;line-height:1.2}
+  .brand-logo{width:34px;height:34px;border-radius:50%;background:var(--teal-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .hdr-right{display:flex;align-items:center;gap:8px}
+  .bal-pill{background:#f0fdfa;color:#0f766e;border:1px solid #ccfbf1;padding:5px 10px;border-radius:20px;font-weight:700;font-size:13px}
+  .icon-btn{background:var(--bg);border:1px solid var(--border);color:var(--text);width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px}
+  .container{max-width:540px;margin:14px auto;padding:0 14px}
+  .notice-bar{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .notice-tag{background:#1d4ed8;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
+  .hero-card{background:var(--teal-grad);color:#fff;border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:0 8px 20px rgba(13,148,136,.2)}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stat-box{background:rgba(255,255,255,.18);backdrop-filter:blur(4px);border-radius:12px;padding:12px;text-align:center}
+  .stat-num{font-size:20px;font-weight:800}
+  .stat-lbl{font-size:12px;opacity:.9}
+  .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  .q-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer}
+  .q-ico{width:38px;height:38px;border-radius:10px;background:#eff6ff;color:#2563eb;display:flex;align-items:center;justify-content:center;font-size:18px}
+  .search-box{width:100%;padding:12px 16px;border-radius:25px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:14px;margin:10px 0}
+  .filter-row{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto}
+  .f-pill{padding:7px 14px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+  .f-pill.active{background:#0284c7;color:#fff;border-color:#0284c7}
+  .srv-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .srv-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between;cursor:pointer;transition:.15s}
+  .srv-card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.06)}
+  .srv-card.paused{border-color:#fecdd3;background:#fff1f2}
+  body.dark .srv-card.paused{background:#3f1d24;border-color:#881337}
+  .srv-ico{width:46px;height:46px;border-radius:12px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:10px}
+  .srv-title{font-size:14px;font-weight:700;margin-bottom:8px;line-height:1.3}
+  .time-badge{background:#dcfce7;color:#15803d;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;margin-bottom:8px}
+  .paused-badge{background:#ffe4e6;color:#be123c;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;margin-bottom:8px}
+  .srv-price{font-size:17px;font-weight:800;color:var(--text)}
+  .bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 0;z-index:60}
+  .nav-item{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--muted);cursor:pointer;gap:3px;font-weight:600}
+  .nav-item.active{color:#0284c7}
+  .float-sup{position:fixed;bottom:72px;left:16px;width:48px;height:48px;border-radius:50%;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none;box-shadow:0 4px 12px rgba(22,163,74,.4);z-index:55}
+  .float-dark{position:fixed;bottom:76px;right:16px;width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--border);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:55}
+  .auth-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;margin-top:20px}
+  input.inp{width:100%;padding:11px;margin:6px 0 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:14px}
+  .btn{background:#0284c7;color:#fff;border:none;padding:12px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;width:100%}
+  .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);justify-content:center;align-items:center;padding:16px;z-index:99}
+  .modal-box{background:var(--card);color:var(--text);width:100%;max-width:460px;border-radius:16px;padding:20px;max-height:88vh;overflow-y:auto}
+  .hidden{display:none!important}
+  .ord-row{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px}
+</style>
+</head>
+<body>
+
+<div class="top-banner">
+  <div>📢 <b>অনলাইন জগতের বিশ্বস্ত ও নির্ভরযোগ্য প্রতিষ্ঠান</b><br>আমাদের সকল সেবা নির্ভুলভাবে প্রদান করা হয়।</div>
+  <a href="https://t.me" target="_blank">Join Group</a>
+</div>
+
+<header>
+  <div class="brand">
+    <div class="brand-logo">🇧🇩</div>
+    <div>MANOB SEBA<br><span style="font-size:11px;color:#0d9488">ONLINE SERVICE</span></div>
+  </div>
+  <div class="hdr-right">
+    <span class="bal-pill" id="hdrBal">৳0</span>
+    <button class="icon-btn" onclick="switchView('notif')">🔔</button>
+    <button id="logoutBtn" class="icon-btn hidden" onclick="logout()" title="Logout">↪️</button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="authSection" class="auth-card">
+    <div style="display:flex;gap:8px;margin-bottom:16px">
+      <button id="btnTabL" class="btn" onclick="toggleAuth('login')">লগইন</button>
+      <button id="btnTabR" class="btn" style="background:#e2e8f0;color:#334155" onclick="toggleAuth('reg')">রেজিস্ট্রেশন</button>
+    </div>
+    <div id="fLogin">
+      <label>ইমেইল বা মোবাইল নম্বর</label>
+      <input class="inp" id="lUser" placeholder="example@gmail.com বা 017XXXXXXXX">
+      <label>পাসওয়ার্ড</label>
+      <input class="inp" type="password" id="lPass" placeholder="পাসওয়ার্ড লিখুন">
+      <button class="btn" onclick="doLogin()">লগইন করুন</button>
+    </div>
+    <div id="fReg" class="hidden">
+      <label>আপনার নাম</label>
+      <input class="inp" id="rName" placeholder="পূর্ণ নাম">
+      <label>ইমেইল</label>
+      <input class="inp" id="rEmail" placeholder="example@gmail.com">
+      <label>মোবাইল নম্বর</label>
+      <input class="inp" id="rPhone" placeholder="017XXXXXXXX">
+      <label>পাসওয়ার্ড</label>
+      <input class="inp" type="password" id="rPass" placeholder="নতুন পাসওয়ার্ড">
+      <button class="btn" onclick="doRegister()">অ্যাকাউন্ট তৈরি করুন</button>
+    </div>
+  </div>
+
+  <div id="appSection" class="hidden">
+    <div id="viewDash">
+      <div class="notice-bar">
+        <span class="notice-tag">📢 Notice</span>
+        <marquee style="font-size:13px;font-weight:600;color:#be123c" id="noticeTxt">সকল সার্ভিস চালু আছে। দ্রুত সেবা পেতে ব্যালেন্স রিচার্জ করুন।</marquee>
+      </div>
+
+      <div class="hero-card">
+        <div style="font-size:12px;letter-spacing:1px;opacity:.9">AVAILABLE BALANCE</div>
+        <div style="font-size:32px;font-weight:800;margin:4px 0" id="heroBal">৳0</div>
+        <div style="font-size:13px;opacity:.9">Order from the services below</div>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="stat-num" id="stTotal">0</div><div class="stat-lbl">Total</div></div>
+          <div class="stat-box"><div class="stat-num" id="stPend">0</div><div class="stat-lbl">Pending</div></div>
+          <div class="stat-box"><div class="stat-num" id="stCanc">0</div><div class="stat-lbl">Cancelled</div></div>
+          <div class="stat-box"><div class="stat-num" id="stComp">0</div><div class="stat-lbl">Completed</div></div>
+        </div>
+      </div>
+
+      <div class="quick-grid">
+        <div class="q-card" onclick="switchView('rech')"><div class="q-ico">💳</div><div><b>Recharge</b><div style="font-size:12px;color:var(--muted)">Add balance</div></div></div>
+        <div class="q-card" onclick="switchView('orders')"><div class="q-ico">📋</div><div><b>My Orders</b><div style="font-size:12px;color:var(--muted)">History & delivery</div></div></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
+        <h3 style="font-size:16px">✨ MANOB SEBA SERVICES</h3>        <span style="font-size:13px;color:var(--muted)" id="srvCountTxt">(Total: 0)</span>
+      </div>
+      <input class="search-box" id="srvSearch" oninput="renderGrid()" placeholder="🔍 Search services...">
+      <div class="filter-row">
+        <div class="f-pill active" id="fpAll" onclick="setFilter('all')">All</div>
+        <div class="f-pill" id="fpOpen" onclick="setFilter('open')">Open</div>
+        <div class="f-pill" id="fpClosed" onclick="setFilter('closed')">Closed</div>
+      </div>
+      <div class="srv-grid" id="srvGrid">লোড হচ্ছে...</div>
+    </div>
+
+    <div id="viewRech" class="hidden">
+      <div class="auth-card">
+        <h3>💳 ব্যালেন্স রিচার্জ করুন</h3>
+        <p style="font-size:13px;color:var(--muted);margin:8px 0">বিকাশ/নগদ পার্সোনাল: <b>01614204420</b><br>সর্বনিম্ন রিচার্জ: <b id="minRechTxt">300</b>৳</p>
+        <label>টাকার পরিমাণ (৳)</label>
+        <input class="inp" type="number" id="rechAmt" placeholder="যেমন: 500">
+        <label>Transaction ID (TrxID)</label>
+        <input class="inp" id="rechTrx" placeholder="TrxID লিখুন">
+        <button class="btn" onclick="submitRecharge()">রিকোয়েস্ট পাঠান</button>
+      </div>
+    </div>
+
+    <div id="viewOrders" class="hidden">
+      <h3 style="margin-bottom:12px">📦 আমার অর্ডার সমূহ</h3>
+      <div id="ordersList">কোনো অর্ডার পাওয়া যায়নি।</div>
+    </div>
+
+    <div id="viewNotif" class="hidden">
+      <div class="auth-card">
+        <h3>🔔 নোটিফিকেশন ও সাপোর্ট</h3>
+        <p style="font-size:14px;margin:10px 0;line-height:1.5">যেকোনো অর্ডার ডেলিভারি বা রিচার্জ সংক্রান্ত তথ্যের জন্য সরাসরি আমাদের টেলিগ্রাম বা হোয়াটসঅ্যাপে যোগাযোগ করুন।</p>
+        <a href="https://wa.me" target="_blank" class="btn" style="display:block;text-align:center;background:#16a34a;text-decoration:none;margin-bottom:8px">📞 WhatsApp Support</a>
+        <a href="https://t.me" target="_blank" class="btn" style="display:block;text-align:center;text-decoration:none">✈️ Telegram Admin</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<a href="https://wa.me" target="_blank" class="float-sup">🎧</a>
+<button class="float-dark" onclick="document.body.classList.toggle('dark')">🌙</button>
+<button id="webAdmBtn" onclick="openWebAdmin()" style="display:none;position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;border:none;padding:10px 20px;border-radius:25px;font-weight:700;box-shadow:0 4px 14px rgba(124,58,237,.45);z-index:70;cursor:pointer">👑 Admin Panel</button>
+
+<div class="bottom-nav" id="bNav" style="display:none">
+  <div class="nav-item active" id="nvDash" onclick="switchView('dash')"><span>🎛️</span>Dashboard</div>
+  <div class="nav-item" id="nvRech" onclick="switchView('rech')"><span>💳</span>Recharge</div>
+  <div class="nav-item" id="nvOrders" onclick="switchView('orders')"><span>📦</span>My Orders</div>
+  <div class="nav-item" id="nvNotif" onclick="switchView('notif')"><span>🔔</span>Notifications</div>
+</div>
+
+<div id="ordModal" class="modal">
+  <div class="modal-box">
+    <h3 id="mTitle">অর্ডার ফর্ম</h3>
+    <p id="mPrice" style="color:#0d9488;font-weight:700;margin:6px 0 12px"></p>
+    <div id="mFields"></div>
+    <button id="mBtn" class="btn" onclick="submitOrder()">অর্ডার কনফার্ম করুন</button>
+    <button class="btn" style="background:#ef4444;margin-top:8px" onclick="document.getElementById('ordModal').style.display='none'">বাতিল</button>
+  </div>
+</div>
+<div id="admModal" class="modal">
+  <div class="modal-box" style="max-width:480px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h3>👑 ওয়েব অ্যাডমিন কন্ট্রোল</h3>
+      <button onclick="document.getElementById('admModal').style.display='none'" style="background:#ef4444;color:#fff;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:700">✖</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px">
+      <button class="btn" style="padding:8px 4px;font-size:12px" onclick="showAdmTab('sv')">🛠️ সার্ভিস ও API</button>
+      <button class="btn" style="padding:8px 4px;font-size:12px;background:#0284c7" onclick="showAdmTab('cat')">📂 ক্যাটাগরি</button>
+      <button class="btn" style="padding:8px 4px;font-size:12px;background:#0d9488" onclick="showAdmTab('us')">💳 ইউজার/ব্যালেন্স</button>
+      <button class="btn" style="padding:8px 4px;font-size:12px;background:#d97706" onclick="showAdmTab('or')">📦 অর্ডার কন্ট্রোল</button>
+      <button class="btn" style="padding:8px 4px;font-size:12px;background:#be123c" onclick="showAdmTab('set')">⚙️ রিচার্জ ও নোটিশ</button>
+    </div>
+    <div id="admContent" style="max-height:62vh;overflow-y:auto"></div>
+  </div>
+</div>
+
+<script>
+const SB_URL = "https://" + "uyvxnneirzipbvingjcl.supabase.co";
+const SB_KEY = "sb_publishable_-EcQWYdzITzqenKm_odRhw_PYifPExM";
+const BOT_TOKEN = "9246514743:AAGaKp31x4IPrNNMzekbukY7lztPUUIUmRc";
+const ADMIN_ID = "7618463101";
+const ADMIN_PHONE = "01614204420";
+const HEAD = {"apikey": SB_KEY, "Content-Type": "application/json", "Prefer": "return=representation"};
+
+let curUser = JSON.parse(localStorage.getItem("ms_u") || "null");
+let store = {cats: {}, sv: {}, min: 300};
+let myOrders = [];
+let srvFilter = "all";
+let selKey = null;
+
+setInterval(() => {
+  if (curUser && (curUser.phone === ADMIN_PHONE || curUser.email === ADMIN_PHONE)) {
+    document.getElementById("webAdmBtn").style.display = "block";
+  }
+}, 1200);
+
+function toggleAuth(t){
+  document.getElementById("fLogin").classList.toggle("hidden", t!=="login");
+  document.getElementById("fReg").classList.toggle("hidden", t!=="reg");
+  document.getElementById("btnTabL").style.background = t==="login" ? "#0284c7" : "#e2e8f0";
+  document.getElementById("btnTabL").style.color = t==="login" ? "#fff" : "#334155";
+  document.getElementById("btnTabR").style.background = t==="reg" ? "#0284c7" : "#e2e8f0";
+  document.getElementById("btnTabR").style.color = t==="reg" ? "#fff" : "#334155";
+}
+
+function switchView(v){
+  ["viewDash","viewRech","viewOrders","viewNotif"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+  ["nvDash","nvRech","nvOrders","nvNotif"].forEach(id=>document.getElementById(id).classList.remove("active"));
+  if(v==="dash"){ document.getElementById("viewDash").classList.remove("hidden"); document.getElementById("nvDash").classList.add("active"); }
+  if(v==="rech"){ document.getElementById("viewRech").classList.remove("hidden"); document.getElementById("nvRech").classList.add("active"); }
+  if(v==="orders"){ document.getElementById("viewOrders").classList.remove("hidden"); document.getElementById("nvOrders").classList.add("active"); }
+  if(v==="notif"){ document.getElementById("viewNotif").classList.remove("hidden"); document.getElementById("nvNotif").classList.add("active"); }
+}
+
+async function sendTg(txt){
+  try{
+    await fetch("https://telegram.org" + BOT_TOKEN + "/sendMessage",{
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({chat_id: ADMIN_ID, text: txt, parse_mode:"Markdown"})
+    });
+  }catch(e){}
+}
+
+async function doRegister(){
+  const name = document.getElementById("rName").value.trim();
+  const email = document.getElementById("rEmail").value.trim().toLowerCase();
+  const phone = document.getElementById("rPhone").value.trim();
+  const password = document.getElementById("rPass").value.trim();
+  if(!name || (!email && !phone) || !password) return alert("সবগুলো ঘর পূরণ করুন!");
+  const id = "web_" + Date.now();
+  const r = await fetch(SB_URL + "/rest/v1/web_users",{
+    method:"POST", headers:HEAD, body:JSON.stringify({id, name, email, phone, password, bal:0})
+  });
+  if(r.ok){ alert("✅ রেজিস্ট্রেশন সফল! এখন লগইন করুন।"); toggleAuth("login"); }
+  else alert("❌ সমস্যা হয়েছে, আবার চেষ্টা করুন!");
+}
+
+async function doLogin(){
+  const u = document.getElementById("lUser").value.trim().toLowerCase();
+  const p = document.getElementById("lPass").value.trim();
+  if(!u || !p) return alert("তথ্য দিন!");
+  const r = await fetch(SB_URL + "/rest/v1/web_users?or=(email.eq." + encodeURIComponent(u) + ",phone.eq." + encodeURIComponent(u) + ")&password=eq." + encodeURIComponent(p), {headers:HEAD});
+  const rows = await r.json();
+  if(rows && rows.length > 0){
+    curUser = rows[0]; localStorage.setItem("ms_u", JSON.stringify(curUser)); initApp();
+  }else alert("❌ ভুল ইমেইল/মোবাইল অথবা পাসওয়ার্ড!");
+}
+
+function logout(){ localStorage.removeItem("ms_u"); location.reload(); }
+
+async function initApp(){
+  document.getElementById("authSection").classList.add("hidden");
+  document.getElementById("appSection").classList.remove("hidden");
+  document.getElementById("logoutBtn").classList.remove("hidden");
+  document.getElementById("bNav").style.display = "flex";
+
+  const ur = await fetch(SB_URL + "/rest/v1/web_users?id=eq." + curUser.id, {headers:HEAD});
+  const urows = await ur.json();
+  if(urows && urows.length > 0){ curUser = urows[0]; localStorage.setItem("ms_u", JSON.stringify(curUser)); }
+  const b = Number(curUser.bal || 0).toFixed(0);
+  document.getElementById("hdrBal").innerText = "৳" + b;
+  document.getElementById("heroBal").innerText = "৳" + b;
+
+  const sr = await fetch(SB_URL + "/rest/v1/bot_store?id=eq.main", {headers:HEAD});
+  const srows = await sr.json();
+  if(srows && srows.length > 0 && srows[0].data){
+    store = srows[0].data;
+    if(store.notice) document.getElementById("noticeTxt").innerText = store.notice;
+    document.getElementById("minRechTxt").innerText = store.min || 300;
+    renderGrid();
+  }
+
+  const or = await fetch(SB_URL + "/rest/v1/web_orders?user_id=eq." + curUser.id + "&order=created_at.desc", {headers:HEAD});
+  myOrders = await or.json() || [];
+  document.getElementById("stTotal").innerText = myOrders.length;
+  document.getElementById("stPend").innerText = myOrders.filter(x=>x.status==="Pending").length;
+  document.getElementById("stCanc").innerText = myOrders.filter(x=>x.status==="Cancelled").length;
+  document.getElementById("stComp").innerText = myOrders.filter(x=>x.status==="Completed").length;
+  renderOrders();
+}
+
+function setFilter(f){
+  srvFilter = f;
+  ["fpAll","fpOpen","fpClosed"].forEach(id=>document.getElementById(id).classList.remove("active"));
+  document.getElementById(f==="all"?"fpAll":f==="open"?"fpOpen":"fpClosed").classList.add("active");
+  renderGrid();
+}
+
+function renderGrid(){
+  const q = document.getElementById("srvSearch").value.toLowerCase();
+  const entries = Object.entries(store.sv || {});
+  const openCnt = entries.filter(([k,s])=>s.on).length;
+  const closedCnt = entries.length - openCnt;
+  document.getElementById("srvCountTxt").innerText = "(Total: " + entries.length + ")";
+  document.getElementById("fpAll").innerText = "All (" + entries.length + ")";
+  document.getElementById("fpOpen").innerText = "Open (" + openCnt + ")";
+  document.getElementById("fpClosed").innerText = "Closed (" + closedCnt + ")";
+
+  let html = "";
+  const icons = ["📄","🪪","🧾","📋","🧬","📜","🔍","📍"];
+  let idx = 0;
+  for(const [k, s] of entries){
+    if(q && !s.name.toLowerCase().includes(q)) continue;
+    if(srvFilter==="open" && !s.on) continue;
+    if(srvFilter==="closed" && s.on) continue;
+    const ico = icons[idx++ % icons.length];
+    html += `<div class="srv-card ${!s.on?'paused':''}" onclick="${s.on?`openOrder('${k}')`:`alert('এই সার্ভিসটি এখন বন্ধ আছে')`}">
+      <div class="srv-ico">${ico}</div>
+      <div class="srv-title">${s.name}</div>
+      ${s.on ? `<div class="time-badge">${s.api?'⚡ সঙ্গে সঙ্গে':'⏱️ ১০-৩০ মিনিট'}</div>` : `<div class="paused-badge">🔒 Paused for now</div>`}
+      <div class="srv-price">৳${s.price}</div>
+    </div>`;
+  }
+  document.getElementById("srvGrid").innerHTML = html || "<p>কোনো সার্ভিস পাওয়া যায়নি।</p>";
+}
+
+function renderOrders(){
+  if(!myOrders.length) return;
+  document.getElementById("ordersList").innerHTML = myOrders.map(o=>`
+    <div class="ord-row">
+      <div style="display:flex;justify-content:space-between"><b>${o.service_name}</b><span style="color:#0284c7;font-weight:700">৳${o.price}</span></div>
+      <div style="font-size:12px;color:var(--muted);margin:4px 0">${o.details}</div>
+      <span class="time-badge">${o.status}</span>
+    </div>
+  `).join("");
+}
+
+function openOrder(k){
+  selKey = k;
+  const s = store.sv[k];
+  document.getElementById("mTitle").innerText = s.name;
+  document.getElementById("mPrice").innerText = "চার্জ: ৳" + s.price;
+  document.getElementById("mFields").innerHTML = (s.f||[]).map((lbl,i)=>`<label>${lbl}</label><input class="inp" id="fld_${i}" placeholder="${lbl}">`).join("");
+  document.getElementById("ordModal").style.display = "flex";
+}
+
+async function submitRecharge(){
+  const amt = Number(document.getElementById("rechAmt").value);
+  const trx = document.getElementById("rechTrx").value.trim();
+  if(!amt || amt < (store.min || 300)) return alert("সর্বনিম্ন রিচার্জ " + (store.min || 300) + "৳!");
+  if(!trx) return alert("TrxID দিন!");
+  await sendTg("🌐 *Website রিচার্জ রিকোয়েস্ট*\n👤 " + curUser.name + "\n📱 " + (curUser.phone || curUser.email) + "\n💵 পরিমাণ: *" + amt + "৳*\n🧾 TrxID: `" + trx + "`");
+  alert("✅ রিচার্জ রিকোয়েস্ট পাঠানো হয়েছে!");
+  switchView("dash");
+}
+
+async function submitOrder(){
+  const s = store.sv[selKey];
+  if(Number(curUser.bal) < Number(s.price)) return alert("❌ পর্যাপ্ত ব্যালেন্স নেই! আগে রিচার্জ করুন।");
+  const vals = [];
+  for(let i=0; i<(s.f||[]).length; i++){
+    const v = document.getElementById("fld_" + i).value.trim();
+    if(!v) return alert("সব তথ্য দিন!");
+    vals.push(v);
+  }
+  const btn = document.getElementById("mBtn");
+  btn.disabled = true; btn.innerText = "অর্ডার হচ্ছে...";
+  const newBal = Number(curUser.bal) - Number(s.price);
+  await fetch(SB_URL + "/rest/v1/web_users?id=eq." + curUser.id,{method:"PATCH", headers:HEAD, body:JSON.stringify({bal: newBal})});
+  const det = (s.f||[]).map((f,i)=>f + ": " + vals[i]).join(" | ");
+  await fetch(SB_URL + "/rest/v1/web_orders",{method:"POST", headers:HEAD, body:JSON.stringify({id:"ord_"+Date.now(), user_id:curUser.id, service_name:s.name, price:s.price, details:det, status:"Pending"})});
+  await sendTg("🌐 *Website নতুন অর্ডার*\n📌 সেবা: *" + s.name + "* (" + s.price + "৳)\n👤 " + curUser.name + " (" + (curUser.phone || curUser.email) + ")\n" + det);
+  alert("✅ অর্ডার সফল হয়েছে! My Orders থেকে স্ট্যাটাস দেখুন।");
+  document.getElementById("ordModal").style.display = "none";
+  btn.disabled = false; btn.innerText = "অর্ডার কনফার্ম করুন";
+  initApp();
+}
+
+function openWebAdmin() {
+  document.getElementById("admModal").style.display = "flex";
+  showAdmTab("sv");
+}
+
+
+
+async function saveStoreWeb() {
+  await fetch(`${SB_URL}/rest/v1/bot_store`, {
+    method: "POST",
+    headers: { "apikey": SB_KEY, "Content-Type": "application/json", "Prefer": "resolution=merge-duplicates" },
+    body: JSON.stringify({ id: "main", data: store })
+  });
+  if (store.notice) document.getElementById("noticeTxt").innerText = store.notice;
+  document.getElementById("minRechTxt").innerText = store.min || 300;
+  renderGrid();
+}
+
+async function showAdmTab(t) {
+  const box = document.getElementById("admContent");
+  box.innerHTML = "লোড হচ্ছে...";
+
+  if (t === "sv") {
+    let h = `<button class="btn" style="margin-bottom:10px;background:#16a34a" onclick="addWebSrv()">➕ নতুন সার্ভিস যোগ করুন</button>`;
+    for (const [k, s] of Object.entries(store.sv || {})) {
+      const catName = (store.cats && store.cats[s.cat]) ? store.cats[s.cat] : s.cat;
+      h += `<div style="border:1px solid var(--border);padding:12px;border-radius:12px;margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <b>${s.name}</b>
+          <span style="color:#0284c7;font-weight:800">৳${s.price}</span>
+        </div>
+        <div style="font-size:11px;color:var(--muted);margin:4px 0">ক্যাটাগরি: ${catName} | API: ${s.api ? '⚡ যুক্ত আছে' : '⚪ Manual'}</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:8px">ফিল্ড: ${(s.f||[]).join(', ')}</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:5px">
+          <button onclick="togWebSrv('${k}')" style="padding:6px;border:none;border-radius:6px;color:#fff;font-size:11px;background:${s.on?'#16a34a':'#dc2626'}">${s.on?'🟢 চালু':'🔴 বন্ধ'}</button>
+          <button onclick="rateWebSrv('${k}')" style="padding:6px;border:none;border-radius:6px;background:#0284c7;color:#fff;font-size:11px">💰 রেট বদল</button>
+          <button onclick="apiWebSrv('${k}')" style="padding:6px;border:none;border-radius:6px;background:#7c3aed;color:#fff;font-size:11px">🔌 API কানেক্ট</button>
+          <button onclick="nameWebSrv('${k}')" style="padding:6px;border:none;border-radius:6px;background:#0d9488;color:#fff;font-size:11px">🏷️ নাম বদল</button>
+          <button onclick="fieldWebSrv('${k}')" style="padding:6px;border:none;border-radius:6px;background:#d97706;color:#fff;font-size:11px">📝 ফিল্ড বদল</button>
+          <button onclick="delWebSrv('${k}')" style="padding:6px;border:none;border-radius:6px;background:#475569;color:#fff;font-size:11px">🗑️ ডিলিট</button>
+        </div>
+      </div>`;
+    }
+    box.innerHTML = h;
+  }
+
+  else if (t === "cat") {
+    let h = `<button class="btn" style="margin-bottom:10px;background:#16a34a" onclick="addWebCat()">🗂️ নতুন ক্যাটাগরি যোগ করুন</button>`;
+    for (const [cid, cname] of Object.entries(store.cats || {})) {
+      h += `<div style="border:1px solid var(--border);padding:10px;border-radius:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
+        <b>${cname}</b>
+        <div style="display:flex;gap:6px">
+          <button onclick="editWebCat('${cid}')" style="background:#0284c7;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-size:12px">✏️ নাম বদল</button>
+          <button onclick="delWebCat('${cid}')" style="background:#dc2626;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-size:12px">🗑️</button>
+        </div>
+      </div>`;
+    }
+    box.innerHTML = h;
+  }
+
+  else if (t === "us") {
+    const r = await fetch(`${SB_URL}/rest/v1/web_users?order=id.desc`, { headers: HEAD });
+    const users = await r.json();
+    box.innerHTML = `<div style="font-size:13px;font-weight:700;margin-bottom:8px">মোট ওয়েব ইউজার: ${users.length} জন</div>` + users.map(u => `
+      <div style="border:1px solid var(--border);padding:10px;border-radius:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <b>${u.name}</b>
+          <div style="font-size:12px;color:var(--muted)">${u.phone || ''} ${u.email ? '| '+u.email : ''}</div>
+          <div style="font-size:13px;color:#0d9488;font-weight:700">ব্যালেন্স: ৳${u.bal}</div>
+        </div>
+        <button onclick="editWebBal('${u.id}', ${u.bal})" style="background:#0d9488;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-weight:600">➕/➖ টাকা</button>
+      </div>`).join("");
+  }
+
+  else if (t === "or") {
+    const r = await fetch(`${SB_URL}/rest/v1/web_orders?order=created_at.desc&limit=40`, { headers: HEAD });
+    const ords = await r.json();
+    box.innerHTML = ords.map(o => `
+      <div style="border:1px solid var(--border);padding:10px;border-radius:10px;margin-bottom:8px">
+        <div style="display:flex;justify-content:space-between"><b>${o.service_name} (৳${o.price})</b><span style="color:#d97706;font-weight:700">${o.status}</span></div>
+        <div style="font-size:11px;margin:5px 0;color:var(--muted)">${o.details}</div>
+        <div style="display:flex;gap:6px;margin-top:6px">
+          <button onclick="setOrdSt('${o.id}','Completed')" style="flex:1;background:#16a34a;color:#fff;border:none;padding:6px;border-radius:6px;font-size:12px">✅ Completed</button>
+          <button onclick="setOrdSt('${o.id}','Cancelled')" style="flex:1;background:#dc2626;color:#fff;border:none;padding:6px;border-radius:6px;font-size:12px">❌ Cancelled</button>
+        </div>
+      </div>`).join("");
+  }
+
+  else if (t === "set") {
+    box.innerHTML = `
+      <div style="border:1px solid var(--border);padding:12px;border-radius:12px;margin-bottom:12px">
+        <b>💵 মিনিমাম রিচার্জ সেট করুন</b>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 8px">বর্তমান মিনিমাম রিচার্জ: ৳${store.min || 300}</p>
+        <button class="btn" style="background:#0284c7" onclick="setWebMin()">মিনিমাম রিচার্জ পরিবর্তন করুন</button>
+      </div>
+      <div style="border:1px solid var(--border);padding:12px;border-radius:12px;margin-bottom:12px">
+        <b>📢 ওয়েবসাইট নোটিশ বার আপডেট</b>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 8px">বর্তমান নোটিশ: ${store.notice || 'সকল সার্ভিস চালু আছে।'}</p>
+        <button class="btn" style="background:#0d9488" onclick="setWebNotice()">নোটিশ পরিবর্তন করুন</button>
+      </div>
+      <div style="border:1px solid var(--border);padding:12px;border-radius:12px">
+        <b>📣 টেলিগ্রাম বটের সব ইউজারকে নোটিফিকেশন</b>
+        <p style="font-size:12px;color:var(--muted);margin:4px 0 8px">এখান থেকে মেসেজ লিখলে বটের সব ইউজারের ইনবক্সে চলে যাবে</p>
+        <button class="btn" style="background:#7c3aed" onclick="sendWebBroadcast()">ব্রডকাস্ট মেসেজ পাঠান</button>
+      </div>`;
+  }
+}
+
+async function togWebSrv(k) { store.sv[k].on = !store.sv[k].on; await saveStoreWeb(); showAdmTab("sv"); }
+async function rateWebSrv(k) {
+  const np = prompt(`${store.sv[k].name}-এর নতুন রেট লিখুন:`, store.sv[k].price);
+  if (np && !isNaN(np)) { store.sv[k].price = Number(np); await saveStoreWeb(); showAdmTab("sv"); }
+}
+async function apiWebSrv(k) {
+  const na = prompt(`${store.sv[k].name}-এর API URL লিখুন (বন্ধ করতে off লিখুন):`, store.sv[k].api || "");
+  if (na !== null) { store.sv[k].api = na.trim().toLowerCase() === "off" ? "" : na.trim(); await saveStoreWeb(); showAdmTab("sv"); alert("✅ API আপডেট হয়েছে!"); }
+}
+async function nameWebSrv(k) {
+  const nn = prompt("সার্ভিসের নতুন নাম লিখুন:", store.sv[k].name);
+  if (nn && nn.trim()) { store.sv[k].name = nn.trim(); await saveStoreWeb(); showAdmTab("sv"); }
+}
+async function fieldWebSrv(k) {
+  const nf = prompt("ইউজারের কাছ থেকে কী কী তথ্য নেবেন? (কমা দিয়ে লিখুন):", (store.sv[k].f || []).join(", "));
+  if (nf && nf.trim()) { store.sv[k].f = nf.split(",").map(x => x.trim()).filter(Boolean); await saveStoreWeb(); showAdmTab("sv"); }
+}
+async function delWebSrv(k) {
+  if (confirm("সার্ভিসটি স্থায়ীভাবে ডিলিট করবেন?")) { delete store.sv[k]; await saveStoreWeb(); showAdmTab("sv"); }
+}
+async function addWebSrv() {
+  const catsList = Object.entries(store.cats || {}).map(([id, nm]) => `${id} = ${nm}`).join("\n");
+  const cid = prompt(`কোন ক্যাটাগরিতে যোগ করবেন? নিচের ID লিখুন:\n${catsList}`, Object.keys(store.cats || {})[0] || "nid");
+  if (!cid) return;
+  const name = prompt("নতুন সার্ভিসের নাম লিখুন:"); if (!name) return;
+  const price = prompt("সার্ভিস চার্জ (টাকা) লিখুন:"); if (!price || isNaN(price)) return;
+  const fStr = prompt("ইউজারের কাছ থেকে কী কী তথ্য নেবেন? (কমা দিয়ে লিখুন):", "NID নম্বর, জন্ম তারিখ");
+  const apiUrl = prompt("API URL থাকলে দিন (ম্যানুয়াল রাখতে ফাঁকা রেখে OK দিন):", "");
+  const k = "srv_" + Date.now();
+  store.sv[k] = { cat: cid.trim(), name: name.trim(), price: Number(price), on: true, f: fStr.split(",").map(x=>x.trim()).filter(Boolean), api: (apiUrl||"").trim() };
+  await saveStoreWeb(); showAdmTab("sv");
+}
+async function addWebCat() {
+  const nm = prompt("নতুন ক্যাটাগরির নাম লিখুন (যেমন: 📜 সার্টিফিকেট সেবা):");
+  if (nm && nm.trim()) { store.cats["cat_" + Date.now()] = nm.trim(); await saveStoreWeb(); showAdmTab("cat"); }
+}
+async function editWebCat(cid) {
+  const nm = prompt("ক্যাটাগরির নতুন নাম লিখুন:", store.cats[cid]);
+  if (nm && nm.trim()) { store.cats[cid] = nm.trim(); await saveStoreWeb(); showAdmTab("cat"); }
+}
+async function delWebCat(cid) {
+  if (confirm("ক্যাটাগরিটি ডিলিট করবেন?")) { delete store.cats[cid]; await saveStoreWeb(); showAdmTab("cat"); }
+}
+async function editWebBal(uid, curB) {
+  const amt = prompt("কত টাকা যোগ করবেন? (কাটতে চাইলে মাইনাস দিন, যেমন -100):");
+  if (amt && !isNaN(amt)) {
+    await fetch(`${SB_URL}/rest/v1/web_users?id=eq.${uid}`, { method: "PATCH", headers: HEAD, body: JSON.stringify({ bal: Math.max(0, Number(curB) + Number(amt)) }) });
+    showAdmTab("us"); initApp();
+  }
+}
+async function setOrdSt(oid, st) {
+  await fetch(SB_URL + "/rest/v1/web_orders?id=eq." + oid, { method: "PATCH", headers: HEAD, body: JSON.stringify({ status: st }) });
+  showAdmTab("or"); initApp();
+}
+async function setWebMin() {
+  const m = prompt("নতুন মিনিমাম রিচার্জ অ্যামাউন্ট লিখুন:", store.min || 300);
+  if (m && !isNaN(m)) { store.min = Number(m); await saveStoreWeb(); showAdmTab("set"); }
+}
+async function setWebNotice() {
+  const n = prompt("ওয়েবসাইটের স্ক্রলিং নোটিশটি লিখুন:", store.notice || "");
+  if (n && n.trim()) { store.notice = n.trim(); await saveStoreWeb(); showAdmTab("set"); }
+}
+async function sendWebBroadcast() {
+  const msg = prompt("টেলিগ্রাম বটের সব ইউজারকে যে নোটিশ পাঠাবেন তা লিখুন:");
+  if (!msg || !msg.trim()) return;
+  let sent = 0;
+  for (const tid of Object.keys(store.users || {})) {
+    try {
+      await fetch("https://" + "api.telegram.org/bot" + BOT_TOKEN + "/sendMessage", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: tid, text: "📢 *জরুরি নোটিশ:*\n\n" + msg.trim(), parse_mode: "Markdown" })
+      });
+      sent++;
+    } catch (e) {}
+  }
+  alert("✅ মোট " + sent + " জন ইউজারের কাছে নোটিফিকেশন পাঠানো হয়েছে!");
+}
+
+if(curUser) initApp();
+</script>
+</body>
+</html>
+
